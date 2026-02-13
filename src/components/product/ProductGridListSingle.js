@@ -6,33 +6,34 @@ import { useToasts } from "react-toast-notifications";
 // import Rating from "./sub-components/ProductRating";
 import ProductModal from "./ProductModal";
 import { setProductID } from "../../redux/actions/productActions";
+import { addToWishlist } from "../../redux/actions/wishlistActions";
 import { connect } from "react-redux";
 import StarRatings from 'react-star-ratings';
 const ProductGridListSingle = ({
   product,
-  // currency,
   addToCart,
-  // addToWishlist,
-  // addToCompare,
   cartItem,
-  // wishlistItem,
-  // compareItem,
   sliderClassName,
   spaceBottomClass,
   setProductID,
   defaultStore,
   userData,
-  strings
+  strings,
+  wishlistItems,
+  addToWishlist
 }) => {
   const [modalShow, setModalShow] = useState(false);
   const { addToast } = useToasts();
 
-  // const discountedPrice = getDiscountPrice(product.price, product.discount);
   const finalProductPrice = product.originalPrice;
   const finalDiscountedPrice = product.finalPrice;
   const onClickProductDetails = (id) => {
     setProductID(id)
   }
+
+  const wishlistItem = wishlistItems.find(
+    (item) => item.product && item.product.id === product.id
+  );
 
   return (
     <Fragment>
@@ -118,6 +119,19 @@ const ProductGridListSingle = ({
                   <span>{finalProductPrice} </span>
                 )}
             </div>
+            {userData && (
+              <div className="pro-wishlist" style={{ marginTop: "8px" }}>
+                <button
+                  className={wishlistItem ? "active" : ""}
+                  disabled={wishlistItem !== undefined}
+                  title={wishlistItem ? "Added to wishlist" : "Add to wishlist"}
+                  onClick={() => addToWishlist(userData.id, product.id, addToast)}
+                  style={{ border: "none", background: "none", cursor: "pointer" }}
+                >
+                  <i className={wishlistItem ? "fa fa-heart" : "fa fa-heart-o"} style={{ color: wishlistItem ? "red" : "#333" }} />
+                </button>
+              </div>
+            )}
           </div>
         </div>
         <div className="shop-list-wrap mb-30">
@@ -258,13 +272,17 @@ function defaultImage(product) {
 
 const mapStateToProps = state => {
   return {
-    defaultStore: state.merchantData.defaultStore
+    defaultStore: state.merchantData.defaultStore,
+    wishlistItems: state.wishlistData.wishlistItems
   };
 };
 const mapDispatchToProps = dispatch => {
   return {
     setProductID: (value) => {
       dispatch(setProductID(value));
+    },
+    addToWishlist: (customerId, productId, addToast) => {
+      dispatch(addToWishlist(customerId, productId, addToast));
     }
   };
 };

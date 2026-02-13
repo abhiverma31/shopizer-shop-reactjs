@@ -15,6 +15,7 @@ import { setLocalData, isValidObject, getLocalData } from '../../util/helper';
 import { setLoader } from "../../redux/actions/loaderActions";
 import { setUser, getCountry, getShippingCountry, getState } from "../../redux/actions/userAction";
 import { addToCart, getCart } from "../../redux/actions/cartActions";
+import { getWishlist } from "../../redux/actions/wishlistActions";
 import { connect } from "react-redux";
 import { multilanguage } from "redux-multilanguage";
 const loginForm = {
@@ -114,7 +115,7 @@ const registerForm = {
     }
   },
 };
-const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser, getCart, getCountry, getShippingCountry, getState, shipCountryData, currentLocation, stateData, cartItems, addToCart, defaultStore }) => {
+const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser, getCart, getCountry, getShippingCountry, getState, shipCountryData, currentLocation, stateData, cartItems, addToCart, defaultStore, getWishlist }) => {
   const { pathname } = location;
   const { addToast } = useToasts();
   const history = useHistory();
@@ -180,6 +181,7 @@ const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser,
         }
         addToast("You have successfully logged in to this website", { appearance: "success", autoDismiss: true });
         setUser(response)
+        getWishlist(response.id)
         setLocalData('token', response.token)
         history.push('my-account')
 
@@ -501,6 +503,9 @@ const mapDispatchToProps = dispatch => {
     },
     getCart: (cartID, userData) => {
       dispatch(getCart(cartID, userData));
+    },
+    getWishlist: (customerId) => {
+      dispatch(getWishlist(customerId));
     }
   };
 };

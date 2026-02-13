@@ -12,11 +12,9 @@ import IdleTimer from 'react-idle-timer';
 import constant from '../../util/constant';
 import WebService from '../../util/webService';
 const IconGroup = ({
-  // currency,
   cartData,
   cartCount,
-  // wishlistData,
-  // compareData,
+  wishlistCount,
   deleteFromCart,
   iconWhiteClass,
   userData,
@@ -234,14 +232,14 @@ const IconGroup = ({
           </span>
         </Link>
       </div> */}
-      {/* <div className="same-style header-wishlist">
+      <div className="same-style header-wishlist">
         <Link to={process.env.PUBLIC_URL + "/wishlist"}>
           <i className="pe-7s-like" />
           <span className="count-style">
-            {wishlistData && wishlistData.length ? wishlistData.length : 0}
+            {wishlistCount}
           </span>
         </Link>
-      </div> */}
+      </div>
       {
         pathname.url !== '/checkout' &&
         <div className="same-style cart-wrap d-none d-lg-block">
@@ -289,7 +287,8 @@ const mapStateToProps = state => {
   return {
     cartData: state.cartData.cartItems,
     cartCount: state.cartData.cartCount,
-    userData: state.userData.userData
+    userData: state.userData.userData,
+    wishlistCount: state.wishlistData.wishlistItems.length
   };
 };
 
